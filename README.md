@@ -60,6 +60,10 @@ Change `users` to `external`, `autonomy` to `autonomous` or `tools_can_change_da
 - formula-injection escaping
 - CLI end to end
 
+## How this was built
+
+I built this in my multi-agent AI lab, with Claude Code doing most of the implementation. I set the scope, chose the scoring method and reviewed every change. The guardrails are the point: the framework text is extracted from NIST's PDFs rather than written from memory, and CI on every push runs the 36 tests, the catalog check and the example assessment.
+
 ## Limits
 
 - A scoring aid for planning and prioritization, not an audit. It does not test the AI system, and evidence statuses are whatever the assessor enters.
