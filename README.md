@@ -44,7 +44,7 @@ The output is `out/report.md`, `out/risk_register.csv`, `out/risk_register.json`
 
 - 9 of the 12 GAI risks apply. Data privacy, information security and value chain land in band C, which needs CEO acceptance in the default bands.
 - Environmental impact, harmful bias and obscene content do not apply, and the report says which profile fact ruled each one out.
-- The top gaps are MEASURE 2.6 (safety evaluation), MANAGE 2.2, and GOVERN 6.1/6.2 (third-party AI risk and contingency).
+- The top gaps are MEASURE 2.6 (safety evaluation), then MANAGE 2.2 and MANAGE 3.2 (sustaining and monitoring deployed and pre-trained models), then GOVERN 6.1/6.2 (third-party AI risk and contingency).
 
 Change `users` to `external`, `autonomy` to `autonomous` or `tools_can_change_data` to `true`, and the register moves the way you would expect. The tests check this.
 
