@@ -1,0 +1,318 @@
+{
+ "system": "Reference Enterprise internal copilot",
+ "method": {
+  "residual_factor": 0.5,
+  "bands": [
+   [
+    "A",
+    1,
+    4,
+    "System Owner after ISSO review",
+    "12 months"
+   ],
+   [
+    "B",
+    5,
+    9,
+    "CISO",
+    "12 months"
+   ],
+   [
+    "C",
+    10,
+    16,
+    "CEO on Security Governance Committee recommendation",
+    "6 months"
+   ],
+   [
+    "D",
+    20,
+    25,
+    "Board or Executive Committee (not delegable)",
+    "3 months"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+   "document": "NIST AI 100-1",
+   "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+   "published": "2023-01",
+   "pdf_sha256": "7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+   "extracted_from": "Tables 1-4, pages 22-34",
+   "license": "U.S. Government work, not subject to copyright in the United States"
+  },
+  {
+   "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+   "document": "NIST AI 600-1",
+   "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+   "published": "2024-07",
+   "pdf_sha256": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+   "extracted_from": "Section 2 (risk list) and Section 3 (suggested action tables)",
+   "license": "U.S. Government work, not subject to copyright in the United States",
+   "normalization": "Risk names in the action tables are matched to the 12 risks in Section 2. Spelling variants as printed (for example 'Harmful Bias and Homogenization') are kept in gai_risks_as_printed; tags that are not one of the 12 risks are kept in other_tags."
+  }
+ ],
+ "risks": [
+  {
+   "risk_id": "AIR-01",
+   "gai_risk": "Data Privacy",
+   "inherent_likelihood": 4,
+   "impact": 4,
+   "inherent_score": 16,
+   "evidence_coverage": "21%",
+   "residual_likelihood": 4,
+   "residual_score": 16,
+   "band": "C",
+   "acceptance_approver": "CEO on Security Governance Committee recommendation",
+   "max_acceptance": "6 months",
+   "rationale": "processes PII, PHI or PCI data; retrieves from internal sources",
+   "open_subcategories": "GOVERN 1.1; GOVERN 1.2; GOVERN 1.4; GOVERN 4.3; GOVERN 6.1; GOVERN 6.2; MAP 2.1; MAP 4.1; MEASURE 1.3; MEASURE 2.2; MEASURE 2.3; MEASURE 2.6; MEASURE 2.7; MANAGE 2.2; MANAGE 3.1; MANAGE 3.2; MANAGE 4.3",
+   "suggested_actions": "GV-1.1-001; GV-1.2-001; GV-1.4-002; GV-4.3-003; GV-6.1-001; GV-6.1-005; GV-6.1-009; GV-6.2-003; MP-2.1-002; MP-4.1-001; MP-4.1-003; MP-4.1-004; MP-4.1-005; MP-4.1-008; MP-4.1-009; MP-4.1-010; MS-1.3-003; MS-2.2-002; MS-2.2-003; MS-2.2-004; MS-2.3-004; MS-2.6-002; MS-2.7-001; MG-2.2-009; MG-3.1-002; MG-3.2-002; MG-4.3-003",
+   "proposed_800_53_controls": "AC-3; AC-4; AC-6; SC-8; SC-28; SI-12; AU-2; RA-3"
+  },
+  {
+   "risk_id": "AIR-02",
+   "gai_risk": "Information Security",
+   "inherent_likelihood": 4,
+   "impact": 4,
+   "inherent_score": 16,
+   "evidence_coverage": "14%",
+   "residual_likelihood": 4,
+   "residual_score": 16,
+   "band": "C",
+   "acceptance_approver": "CEO on Security Governance Committee recommendation",
+   "max_acceptance": "6 months",
+   "rationale": "every GAI system adds attack surface (prompt injection, data and model theft); it calls tools, so retrieved content can inject instructions; holds confidential or personal data",
+   "open_subcategories": "GOVERN 1.2; GOVERN 1.3; GOVERN 1.5; GOVERN 1.7; GOVERN 3.2; GOVERN 4.3; GOVERN 6.1; GOVERN 6.2; MAP 2.3; MAP 4.1; MAP 5.1; MEASURE 2.2; MEASURE 2.3; MEASURE 2.5; MEASURE 2.6; MEASURE 2.7; MEASURE 4.2; MANAGE 1.3; MANAGE 2.2; MANAGE 2.4; MANAGE 3.1; MANAGE 4.1; MANAGE 4.3",
+   "suggested_actions": "GV-1.2-002; GV-1.3-003; GV-1.3-007; GV-1.5-002; GV-1.7-001; GV-1.7-002; GV-3.2-002; GV-3.2-005; GV-4.3-002; GV-6.1-004; GV-6.1-005; GV-6.1-009; GV-6.2-003; GV-6.2-007; MP-2.3-005; MP-4.1-003; MP-4.1-005; MP-5.1-001; MP-5.1-005; MP-5.1-006; MS-2.2-001; MS-2.2-002; MS-2.3-001; MS-2.3-002; MS-2.3-004; MS-2.5-006; MS-2.6-005; MS-2.6-006; MS-2.6-007; MS-2.7-001; MS-2.7-002; MS-2.7-004; MS-2.7-006; MS-2.7-007; MS-2.7-008; MS-2.7-009; MS-4.2-001; MS-4.2-002; MS-4.2-005; MG-1.3-001; MG-2.2-004; MG-2.4-002; MG-2.4-003; MG-2.4-004; MG-3.1-002; MG-3.1-005; MG-4.1-002; MG-4.3-001; MG-4.3-003",
+   "proposed_800_53_controls": "AC-3; AC-6; CM-7; SC-7; SI-10; SI-4; RA-5; AU-12; SA-11"
+  },
+  {
+   "risk_id": "AIR-03",
+   "gai_risk": "Value Chain and Component Integration",
+   "inherent_likelihood": 3,
+   "impact": 4,
+   "inherent_score": 12,
+   "evidence_coverage": "22%",
+   "residual_likelihood": 3,
+   "residual_score": 12,
+   "band": "C",
+   "acceptance_approver": "CEO on Security Governance Committee recommendation",
+   "max_acceptance": "6 months",
+   "rationale": "relies on third-party models or data; sensitive data flows to the component",
+   "open_subcategories": "GOVERN 1.3; GOVERN 1.7; GOVERN 4.1; GOVERN 4.2; GOVERN 6.1; GOVERN 6.2; MAP 2.2; MAP 4.1; MAP 5.2; MEASURE 2.6; MEASURE 2.7; MANAGE 2.3; MANAGE 3.1; MANAGE 3.2",
+   "suggested_actions": "GV-1.3-001; GV-1.7-001; GV-1.7-002; GV-4.1-002; GV-4.1-003; GV-4.2-003; GV-6.1-001; GV-6.1-002; GV-6.1-003; GV-6.1-005; GV-6.1-007; GV-6.1-008; GV-6.1-009; GV-6.1-010; GV-6.2-001; GV-6.2-002; GV-6.2-003; GV-6.2-004; GV-6.2-007; MP-2.2-001; MP-4.1-006; MP-4.1-007; MP-5.2-001; MP-5.2-002; MS-2.6-001; MS-2.6-004; MS-2.7-001; MG-2.3-001; MG-3.1-001; MG-3.1-002; MG-3.1-003; MG-3.1-005; MG-3.2-007",
+   "proposed_800_53_controls": "SR-3; SR-5; SR-6; SA-4; SA-9; CM-8; RA-3"
+  },
+  {
+   "risk_id": "AIR-04",
+   "gai_risk": "Confabulation",
+   "inherent_likelihood": 4,
+   "impact": 2,
+   "inherent_score": 8,
+   "evidence_coverage": "0%",
+   "residual_likelihood": 4,
+   "residual_score": 8,
+   "band": "B",
+   "acceptance_approver": "CISO",
+   "max_acceptance": "12 months",
+   "rationale": "generates text or code",
+   "open_subcategories": "GOVERN 1.3; GOVERN 4.1; GOVERN 5.1; MEASURE 2.3; MEASURE 2.5; MEASURE 2.6; MEASURE 2.9; MEASURE 2.13; MEASURE 3.2; MEASURE 4.2; MANAGE 2.2; MANAGE 3.2; MANAGE 4.1; MANAGE 4.3",
+   "suggested_actions": "GV-1.3-002; GV-4.1-001; GV-5.1-002; MS-2.3-001; MS-2.3-002; MS-2.3-004; MS-2.5-001; MS-2.5-003; MS-2.6-005; MS-2.9-001; MS-2.13-001; MS-3.2-001; MS-4.2-002; MG-2.2-009; MG-3.2-009; MG-4.1-002; MG-4.1-004; MG-4.3-002",
+   "proposed_800_53_controls": "RA-3; SA-11; SA-5; PL-4; AT-2"
+  },
+  {
+   "risk_id": "AIR-05",
+   "gai_risk": "Human-AI Configuration",
+   "inherent_likelihood": 3,
+   "impact": 2,
+   "inherent_score": 6,
+   "evidence_coverage": "12%",
+   "residual_likelihood": 3,
+   "residual_score": 6,
+   "band": "B",
+   "acceptance_approver": "CISO",
+   "max_acceptance": "12 months",
+   "rationale": "people act on model output",
+   "open_subcategories": "GOVERN 1.5; GOVERN 1.7; GOVERN 3.2; GOVERN 4.2; GOVERN 5.1; GOVERN 6.1; GOVERN 6.2; MAP 1.2; MAP 3.4; MAP 5.1; MAP 5.2; MEASURE 1.1; MEASURE 1.3; MEASURE 2.2; MEASURE 2.3; MEASURE 2.5; MEASURE 2.6; MEASURE 2.7; MEASURE 2.8; MEASURE 2.10; MEASURE 3.2; MEASURE 3.3; MEASURE 4.2; MANAGE 1.3; MANAGE 2.2; MANAGE 2.4; MANAGE 3.2; MANAGE 4.1; MANAGE 4.2",
+   "suggested_actions": "GV-1.5-002; GV-1.7-002; GV-3.2-002; GV-3.2-003; GV-3.2-004; GV-4.2-002; GV-5.1-001; GV-5.1-002; GV-6.1-009; GV-6.2-003; GV-6.2-007; MP-1.2-001; MP-1.2-002; MP-3.4-001; MP-3.4-004; MP-3.4-005; MP-3.4-006; MP-5.1-003; MP-5.2-001; MP-5.2-002; MS-1.1-004; MS-1.3-001; MS-1.3-002; MS-1.3-003; MS-2.2-002; MS-2.2-003; MS-2.2-004; MS-2.3-003; MS-2.5-001; MS-2.5-002; MS-2.5-004; MS-2.6-001; MS-2.7-003; MS-2.8-002; MS-2.8-004; MS-2.10-001; MS-2.10-002; MS-3.2-001; MS-3.3-002; MS-3.3-004; MS-3.3-005; MS-4.2-002; MS-4.2-005; MG-1.3-002; MG-2.2-006; MG-2.2-008; MG-2.4-001; MG-3.2-004; MG-3.2-008; MG-4.1-003; MG-4.1-005; MG-4.1-007; MG-4.2-002; MG-4.2-003",
+   "proposed_800_53_controls": "AT-2; AT-3; PL-4; SA-5"
+  },
+  {
+   "risk_id": "AIR-06",
+   "gai_risk": "Information Integrity",
+   "inherent_likelihood": 3,
+   "impact": 2,
+   "inherent_score": 6,
+   "evidence_coverage": "10%",
+   "residual_likelihood": 3,
+   "residual_score": 6,
+   "band": "B",
+   "acceptance_approver": "CISO",
+   "max_acceptance": "12 months",
+   "rationale": "its text informs others or decisions",
+   "open_subcategories": "GOVERN 1.2; GOVERN 1.3; GOVERN 1.5; GOVERN 4.3; GOVERN 6.1; GOVERN 6.2; MAP 2.1; MAP 2.2; MAP 2.3; MAP 3.4; MAP 5.1; MEASURE 1.1; MEASURE 2.2; MEASURE 2.3; MEASURE 2.5; MEASURE 2.6; MEASURE 2.7; MEASURE 2.8; MEASURE 2.9; MEASURE 2.10; MEASURE 2.13; MEASURE 3.3; MEASURE 4.2; MANAGE 2.2; MANAGE 3.1; MANAGE 3.2; MANAGE 4.1; MANAGE 4.3",
+   "suggested_actions": "GV-1.2-001; GV-1.3-001; GV-1.3-006; GV-1.3-007; GV-1.5-001; GV-1.5-003; GV-4.3-003; GV-6.1-003; GV-6.1-004; GV-6.1-005; GV-6.1-006; GV-6.1-008; GV-6.2-006; MP-2.1-001; MP-2.2-001; MP-2.2-002; MP-2.3-001; MP-2.3-003; MP-2.3-004; MP-3.4-001; MP-3.4-002; MP-3.4-003; MP-3.4-005; MP-3.4-006; MP-5.1-001; MP-5.1-002; MP-5.1-004; MS-1.1-001; MS-1.1-002; MS-1.1-003; MS-1.1-005; MS-1.1-007; MS-1.1-009; MS-2.2-001; MS-2.2-002; MS-2.2-003; MS-2.3-004; MS-2.5-005; MS-2.6-005; MS-2.7-001; MS-2.7-002; MS-2.7-003; MS-2.7-004; MS-2.7-005; MS-2.7-006; MS-2.7-008; MS-2.8-003; MS-2.9-002; MS-2.10-001; MS-2.10-002; MS-2.13-001; MS-3.3-002; MS-3.3-004; MS-3.3-005; MS-4.2-001; MS-4.2-003; MS-4.2-004; MG-2.2-002; MG-2.2-003; MG-2.2-007; MG-2.2-009; MG-3.1-005; MG-3.2-002; MG-3.2-003; MG-3.2-005; MG-3.2-006; MG-3.2-007; MG-4.1-001; MG-4.1-006; MG-4.1-007; MG-4.3-002",
+   "proposed_800_53_controls": "SI-7; SI-4; SA-5"
+  },
+  {
+   "risk_id": "AIR-07",
+   "gai_risk": "Intellectual Property",
+   "inherent_likelihood": 3,
+   "impact": 2,
+   "inherent_score": 6,
+   "evidence_coverage": "21%",
+   "residual_likelihood": 3,
+   "residual_score": 6,
+   "band": "B",
+   "acceptance_approver": "CISO",
+   "max_acceptance": "12 months",
+   "rationale": "generated content can reproduce protected material",
+   "open_subcategories": "GOVERN 1.1; GOVERN 1.2; GOVERN 1.5; GOVERN 4.2; GOVERN 6.1; GOVERN 6.2; MAP 2.1; MAP 2.3; MAP 4.1; MEASURE 2.6; MEASURE 2.8; MEASURE 2.10; MANAGE 2.2; MANAGE 3.1; MANAGE 3.2",
+   "suggested_actions": "GV-1.1-001; GV-1.2-001; GV-1.5-003; GV-4.2-001; GV-6.1-001; GV-6.1-004; GV-6.1-005; GV-6.1-008; GV-6.1-009; GV-6.1-010; GV-6.2-002; MP-2.1-002; MP-2.3-002; MP-4.1-002; MP-4.1-004; MP-4.1-005; MP-4.1-006; MP-4.1-008; MP-4.1-010; MS-2.6-002; MS-2.8-001; MS-2.10-001; MG-2.2-009; MG-3.1-001; MG-3.1-004; MG-3.2-003",
+   "proposed_800_53_controls": "CM-10; SA-4; PL-4"
+  },
+  {
+   "risk_id": "AIR-08",
+   "gai_risk": "CBRN Information or Capabilities",
+   "inherent_likelihood": 1,
+   "impact": 5,
+   "inherent_score": 5,
+   "evidence_coverage": "15%",
+   "residual_likelihood": 1,
+   "residual_score": 5,
+   "band": "B",
+   "acceptance_approver": "CISO",
+   "max_acceptance": "12 months",
+   "rationale": "general-purpose model that can be asked about anything",
+   "open_subcategories": "GOVERN 1.2; GOVERN 1.3; GOVERN 1.4; GOVERN 3.2; GOVERN 4.1; MAP 4.1; MAP 5.1; MEASURE 1.1; MEASURE 1.3; MEASURE 2.3; MEASURE 2.6; MANAGE 2.2; MANAGE 3.1; MANAGE 3.2; MANAGE 4.1",
+   "suggested_actions": "GV-1.2-002; GV-1.3-001; GV-1.3-002; GV-1.3-003; GV-1.3-004; GV-1.3-006; GV-1.3-007; GV-1.4-002; GV-3.2-001; GV-3.2-005; GV-4.1-002; MP-4.1-005; MP-4.1-008; MP-5.1-004; MS-1.1-004; MS-1.1-005; MS-1.1-008; MS-1.3-001; MS-1.3-002; MS-2.3-004; MS-2.6-002; MS-2.6-006; MS-2.6-007; MG-2.2-001; MG-2.2-005; MG-3.1-004; MG-3.2-009; MG-4.1-002",
+   "proposed_800_53_controls": "PL-4; RA-3; SI-4; AU-6"
+  },
+  {
+   "risk_id": "AIR-09",
+   "gai_risk": "Dangerous, Violent, or Hateful Content",
+   "inherent_likelihood": 2,
+   "impact": 2,
+   "inherent_score": 4,
+   "evidence_coverage": "14%",
+   "residual_likelihood": 2,
+   "residual_score": 4,
+   "band": "A",
+   "acceptance_approver": "System Owner after ISSO review",
+   "max_acceptance": "12 months",
+   "rationale": "open-ended generation",
+   "open_subcategories": "GOVERN 1.3; GOVERN 1.4; GOVERN 4.2; MAP 3.4; MAP 4.1; MAP 5.1; MEASURE 2.2; MEASURE 2.3; MEASURE 2.5; MEASURE 2.6; MEASURE 2.7; MEASURE 2.11; MEASURE 2.12; MANAGE 2.2; MANAGE 3.2; MANAGE 4.2",
+   "suggested_actions": "GV-1.3-001; GV-1.3-002; GV-1.3-004; GV-1.3-006; GV-1.4-001; GV-4.2-001; MP-3.4-006; MP-4.1-005; MP-4.1-008; MP-5.1-002; MP-5.1-004; MS-2.2-002; MS-2.3-004; MS-2.5-006; MS-2.6-001; MS-2.6-002; MS-2.6-003; MS-2.6-004; MS-2.7-007; MS-2.7-008; MS-2.11-002; MS-2.12-001; MG-2.2-001; MG-2.2-005; MG-3.2-004; MG-3.2-005; MG-4.2-002",
+   "proposed_800_53_controls": "PL-4; SI-4; AU-6; IR-4"
+  }
+ ],
+ "not_applicable": {
+  "environmental": "condition not met: trains or fine-tunes models",
+  "harmful_bias": "condition not met: affects people directly",
+  "obscene_content": "condition not met: generates imagery or open-ended content for external users"
+ },
+ "coverage_by_function": {
+  "GOVERN": {
+   "implemented": 2,
+   "partial": 3,
+   "planned": 0,
+   "none": 14
+  },
+  "MAP": {
+   "implemented": 1,
+   "partial": 1,
+   "planned": 1,
+   "none": 15
+  },
+  "MEASURE": {
+   "implemented": 0,
+   "partial": 1,
+   "planned": 1,
+   "none": 20
+  },
+  "MANAGE": {
+   "implemented": 0,
+   "partial": 0,
+   "planned": 1,
+   "none": 12
+  }
+ },
+ "profile": {
+  "name": "Reference Enterprise internal copilot",
+  "owner": "Data Governance Lead",
+  "description": "Chat assistant for employees that answers questions from the intranet and policy library and drafts documents and code. Uses a third-party hosted model through an enterprise API agreement; staff review every output before use.",
+  "users": "internal",
+  "autonomy": "advisory",
+  "model_source": "third_party_api",
+  "outputs": [
+   "text",
+   "code"
+  ],
+  "data_classes": [
+   "internal",
+   "confidential",
+   "pii"
+  ],
+  "general_purpose": true,
+  "fine_tuned": false,
+  "decisions_about_people": false,
+  "internet_access": false,
+  "tools_can_change_data": false,
+  "tools": [
+   "search_intranet"
+  ],
+  "retrieval": [
+   "intranet",
+   "policy_library"
+  ],
+  "evidence": {
+   "GOVERN 1.1": {
+    "status": "partial",
+    "ref": "REF-02-001 legal and regulatory register (AI rows drafted)"
+   },
+   "GOVERN 1.2": {
+    "status": "partial",
+    "ref": "AI acceptable use policy draft"
+   },
+   "GOVERN 1.6": {
+    "status": "implemented",
+    "ref": "REF-08-003 component inventory lists AI systems"
+   },
+   "GOVERN 2.1": {
+    "status": "implemented",
+    "ref": "REF-00-006 RACI includes the copilot"
+   },
+   "GOVERN 6.1": {
+    "status": "partial",
+    "ref": "vendor contract review in progress"
+   },
+   "MAP 1.1": {
+    "status": "implemented",
+    "ref": "copilot intended-use statement"
+   },
+   "MAP 2.2": {
+    "status": "partial",
+    "ref": "user guidance page on limits of answers"
+   },
+   "MAP 4.1": {
+    "status": "planned",
+    "ref": "third-party component review scheduled"
+   },
+   "MEASURE 2.7": {
+    "status": "partial",
+    "ref": "prompt-injection test cases, first run"
+   },
+   "MEASURE 2.10": {
+    "status": "planned",
+    "ref": "privacy impact assessment scheduled"
+   },
+   "MANAGE 4.3": {
+    "status": "planned",
+    "ref": "AI incident type to be added to IR plan"
+   }
+  }
+ }
+}

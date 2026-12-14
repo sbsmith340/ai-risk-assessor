@@ -1,0 +1,37 @@
+# Fictional example: the internal AI copilot of "Reference Enterprise", the hypothetical
+# company used throughout the author's CISO program library. No real organization, system
+# or evidence is described here.
+system:
+  name: Reference Enterprise internal copilot
+  owner: Data Governance Lead
+  description: >
+    Chat assistant for employees that answers questions from the intranet and policy
+    library and drafts documents and code. Uses a third-party hosted model through an
+    enterprise API agreement; staff review every output before use.
+  users: internal              # internal | external | both
+  autonomy: advisory           # advisory | human_approval | autonomous
+  model_source: third_party_api  # third_party_api | open_weights | self_trained
+  outputs: [text, code]        # text, code, images, audio, video
+  data_classes: [internal, confidential, pii]  # public, internal, confidential, pii, phi, pci
+  general_purpose: true        # can be asked about anything, not a single narrow task
+  fine_tuned: false
+  decisions_about_people: false
+  internet_access: false
+  tools: [search_intranet]     # tool calls the model can make
+  tools_can_change_data: false # true if any tool writes, sends or deletes
+  retrieval: [intranet, policy_library]
+
+# Evidence for AI RMF 1.0 subcategories: implemented | partial | planned | none.
+# Anything not listed counts as no evidence. References point at fictional records.
+evidence:
+  GOVERN 1.1: {status: partial, ref: "REF-02-001 legal and regulatory register (AI rows drafted)"}
+  GOVERN 1.2: {status: partial, ref: "AI acceptable use policy draft"}
+  GOVERN 1.6: {status: implemented, ref: "REF-08-003 component inventory lists AI systems"}
+  GOVERN 2.1: {status: implemented, ref: "REF-00-006 RACI includes the copilot"}
+  GOVERN 6.1: {status: partial, ref: "vendor contract review in progress"}
+  MAP 1.1: {status: implemented, ref: "copilot intended-use statement"}
+  MAP 2.2: {status: partial, ref: "user guidance page on limits of answers"}
+  MAP 4.1: {status: planned, ref: "third-party component review scheduled"}
+  MEASURE 2.7: {status: partial, ref: "prompt-injection test cases, first run"}
+  MEASURE 2.10: {status: planned, ref: "privacy impact assessment scheduled"}
+  MANAGE 4.3: {status: planned, ref: "AI incident type to be added to IR plan"}
